@@ -638,9 +638,19 @@ class CozytouchClimate(ClimateEntity, CozytouchSensor):
 
                 else:
                     if progOverrideTimeCapabilityId:
-                        await self.coordinator.set_capability_value(
-                            progOverrideTimeCapabilityId, "0"
-                        )
+                        # Best effort : the remaining time is read-only on
+                        # some devices, and its refusal must not keep the
+                        # override on. See docs/decisions.md.
+                        try:
+                            await self.coordinator.set_capability_value(
+                                progOverrideTimeCapabilityId, "0"
+                            )
+                        except HomeAssistantError as err:
+                            _LOGGER.debug(
+                                "Override remaining time not reset (%s), "
+                                "clearing the override anyway",
+                                err,
+                            )
 
                     await self.coordinator.set_capability_value(
                         progOverrideCapabilityId, "0"

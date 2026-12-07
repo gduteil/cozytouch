@@ -22,6 +22,7 @@ from custom_components.cozytouch.climate import (
 )
 from custom_components.cozytouch.infos import CapabilityInfos
 from homeassistant.components.climate import HVACMode
+from homeassistant.exceptions import HomeAssistantError
 
 PROG = {
     "capabilityId": 7,
@@ -34,7 +35,7 @@ PROG = {
 }
 
 
-def climate(preset, hvac_mode=HVACMode.COOL):
+def climate(preset, hvac_mode=HVACMode.COOL, refused=()):
     capability = CapabilityInfos()
     for key, value in PROG.items():
         capability[key] = value
@@ -42,6 +43,8 @@ def climate(preset, hvac_mode=HVACMode.COOL):
     writes = []
 
     async def set_capability_value(capabilityId, value):
+        if capabilityId in refused:
+            raise HomeAssistantError("refused")
         writes.append((capabilityId, value))
 
     async def async_request_refresh():
@@ -108,4 +111,18 @@ def test_back_to_the_programme_clears_the_override():
     run(CozytouchClimate.async_set_preset_mode(fake, PRESET_PROG))
 
     assert writes == [(50, "1"), (52, "0"), (51, "0"), "refresh"]
+    assert fake._attr_preset_mode == PRESET_PROG
+
+
+def test_a_refused_remaining_time_still_clears_the_override():
+    """An Alfea Excellia M (1714) answers 403 on 159, which it reports read-only.
+
+    The override flag is the write that matters ; before, the refusal raised
+    and the room stayed in override (2026-12-06).
+    """
+    fake, writes = climate(PRESET_OVERRIDE, refused=(52,))
+
+    run(CozytouchClimate.async_set_preset_mode(fake, PRESET_PROG))
+
+    assert writes == [(50, "1"), (51, "0"), "refresh"]
     assert fake._attr_preset_mode == PRESET_PROG
