@@ -1172,6 +1172,21 @@ caller, and the setpoint asks for one refresh once both writes are done.
 Choosing a preset on its own still refreshes as before.
 `tests/test_setpoint_writes.py` pins the order.
 
+### Leaving the override resets its remaining time on a best-effort basis
+
+Going back to the programme wrote three things in a row : 184 at 1, 159
+`override_remain_time_z1` at 0, then 157 at 0. An Alfea Excellia M (1714,
+room 557) answers 403 on 159, which Atlantic's catalogue reports read-only,
+and since a refused write raises (*A write that does not land says so*), 157
+was never sent : the room stayed in override and the press showed an error
+(2026-12-06, logged as `Writing capability 159 ... failed: HTTP 403`).
+
+157 is the write that ends the override ; 159 only tidied the counter, which
+nothing reads once the override is off. So a refusal on 159 is
+logged at debug and the 157 write still goes out. The write is kept rather
+than dropped, because the boilers it was added for (2024) may accept it, and
+nothing captured says they do not need it.
+
 ### The temperatures go under the names the running release reads
 
 Home Assistant 2026.11 moved the climate temperatures to `native_*` names :
