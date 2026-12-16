@@ -4948,3 +4948,39 @@ had no other row and is gone.
 
 Existing installs see the two numbers go unavailable and two sensors appear,
 off. A V40 control on an app screen would make one of them a setting again.
+
+## A heat pump names its own water and meters
+
+Reported on a Thermor Aérolia V6 R32 Duo (1699, productId 54, `Heat_Pump`),
+generator 1391, one radiator circuit, December 2026, heating idle. The
+catalogue's names for the ids the table had named after a boiler :
+
+| id  | Catalogue                           | Read     | Was                        |
+| --- | ----------------------------------- | -------- | -------------------------- |
+| 116 | `GENRATOR_WaterReturn`              | 18.9 °C  | `exhaust_temperature`      |
+| 109 | `GENERATOR_WaterOut1`               | 20.08 °C | `boiler_water_temperature` |
+| 57  | `HOME_ElecHeatConsumptionCumulated` | 145 kWh  | `power_consumption`        |
+| 59  | `HOME_ElecDHWConsumptionCumulated`  | 12.3 kWh | `power_consumption`        |
+
+116 reads just under 109, which is a return beside its flow, and a heat pump
+has no exhaust. 57 and 59 both reporting under one name gave the device two
+sensors nobody could tell apart. Each gets its name through `per_type` on
+`HEAT_PUMP` ; boilers keep the shared rows, since no boiler dump says the
+same, and a circuit's 109 stays its own water temperature.
+
+### Left alone
+
+25, 26, 28 and 29 : the catalogue's descriptions speak of an electrical
+heater's starts and running time where the table says CH and DHW pump. All
+four read 0 here, which separates nothing.
+
+## The water law is a setting
+
+192 and 193 are the two points of the heating curve, the flow temperature
+asked at -10 °C and at +20 °C outside. The catalogue marks both writable
+(`ROOM_MinusTenDegreeOTCHeat`, `ROOM_TwentyDegreeOTCHeat`) and gives no
+bounds, so the rows carry an envelope of our own, 20-70 °C and 15-45 °C,
+wide enough for radiators and floors. They are config numbers, off by
+default : turning one on is changing how the installation heats. The
+Aérolia V6 above read 65 and 20. A write has not yet been seen landing ;
+until one has, this is the catalogue's word, not a capture's.
