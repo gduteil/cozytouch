@@ -615,6 +615,10 @@ CAPABILITIES: dict[int, Entity] = {
         extra={
             "displayed_unit_of_measurement": UnitOfEnergy.KILO_WATT_HOUR,
         },
+        # see docs/decisions.md, *A heat pump names its own water and meters*
+        per_type={
+            (CozytouchDeviceType.HEAT_PUMP,): {"name": "heating_power_consumption"},
+        },
     ),
     58: Entity(
         name="cooling_power_consumption",
@@ -629,6 +633,10 @@ CAPABILITIES: dict[int, Entity] = {
         enabled_by_default=True,
         extra={
             "displayed_unit_of_measurement": UnitOfEnergy.KILO_WATT_HOUR,
+        },
+        # see docs/decisions.md, *A heat pump names its own water and meters*
+        per_type={
+            (CozytouchDeviceType.HEAT_PUMP,): {"name": "dhw_power_consumption"},
         },
     ),
     60: Entity(
@@ -969,6 +977,10 @@ CAPABILITIES: dict[int, Entity] = {
         name="boiler_water_temperature",
         type=CapabilityType.TEMPERATURE,
         enabled_by_default=True,
+        # see docs/decisions.md, *A heat pump names its own water and meters*
+        per_type={
+            (CozytouchDeviceType.HEAT_PUMP,): {"name": "flow_water_temperature"},
+        },
     ),
     110: Entity(
         name="boiler_water_temperature_z2",
@@ -1004,6 +1016,10 @@ CAPABILITIES: dict[int, Entity] = {
         type=CapabilityType.TEMPERATURE,
         enabled_by_default=True,
         needs_flag="exhaustTemperatureAvailable",
+        # see docs/decisions.md, *A heat pump names its own water and meters*
+        per_type={
+            (CozytouchDeviceType.HEAT_PUMP,): {"name": "return_water_temperature"},
+        },
     ),
     117: Entity(
         name="thermostat_temperature_z1",
@@ -1381,17 +1397,20 @@ CAPABILITIES: dict[int, Entity] = {
         enabled_by_default=False,
         reads_as=_AVAILABILITY,
     ),
+    # see docs/decisions.md, *The water law is a setting*
     192: Entity(
         name="flow_temperature_at_minus_ten",
-        type=CapabilityType.TEMPERATURE,
-        category=CapabilityCategory.DIAG,
+        type=CapabilityType.TEMPERATURE_ADJUSTMENT_NUMBER,
+        category=CapabilityCategory.CONFIG,
         enabled_by_default=False,
+        extra={"lowest_value": 20, "highest_value": 70, "step": 1},
     ),
     193: Entity(
         name="flow_temperature_at_twenty",
-        type=CapabilityType.TEMPERATURE,
-        category=CapabilityCategory.DIAG,
+        type=CapabilityType.TEMPERATURE_ADJUSTMENT_NUMBER,
+        category=CapabilityCategory.CONFIG,
         enabled_by_default=False,
+        extra={"lowest_value": 15, "highest_value": 45, "step": 1},
     ),
     194: Entity(
         name="cooling_flow_temperature_at_thirty_five",

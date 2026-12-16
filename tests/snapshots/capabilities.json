@@ -1370,19 +1370,25 @@
    },
    "192": {
     "capabilityId": 192,
-    "category": "diag",
+    "category": "config",
     "enabled_by_default": false,
+    "highest_value": 70,
+    "lowest_value": 20,
     "modelId": 1381,
     "name": "flow_temperature_at_minus_ten",
-    "type": "temperature"
+    "step": 1,
+    "type": "temperature_adjustment_number"
    },
    "193": {
     "capabilityId": 193,
-    "category": "diag",
+    "category": "config",
     "enabled_by_default": false,
+    "highest_value": 45,
+    "lowest_value": 15,
     "modelId": 1381,
     "name": "flow_temperature_at_twenty",
-    "type": "temperature"
+    "step": 1,
+    "type": "temperature_adjustment_number"
    },
    "194": {
     "capabilityId": 194,
@@ -4622,19 +4628,25 @@
    },
    "192": {
     "capabilityId": 192,
-    "category": "diag",
+    "category": "config",
     "enabled_by_default": false,
+    "highest_value": 70,
+    "lowest_value": 20,
     "modelId": 1457,
     "name": "flow_temperature_at_minus_ten",
-    "type": "temperature"
+    "step": 1,
+    "type": "temperature_adjustment_number"
    },
    "193": {
     "capabilityId": 193,
-    "category": "diag",
+    "category": "config",
     "enabled_by_default": false,
+    "highest_value": 45,
+    "lowest_value": 15,
     "modelId": 1457,
     "name": "flow_temperature_at_twenty",
-    "type": "temperature"
+    "step": 1,
+    "type": "temperature_adjustment_number"
    },
    "194": {
     "capabilityId": 194,
@@ -7878,19 +7890,25 @@
    },
    "192": {
     "capabilityId": 192,
-    "category": "diag",
+    "category": "config",
     "enabled_by_default": false,
+    "highest_value": 70,
+    "lowest_value": 20,
     "modelId": 1505,
     "name": "flow_temperature_at_minus_ten",
-    "type": "temperature"
+    "step": 1,
+    "type": "temperature_adjustment_number"
    },
    "193": {
     "capabilityId": 193,
-    "category": "diag",
+    "category": "config",
     "enabled_by_default": false,
+    "highest_value": 45,
+    "lowest_value": 15,
     "modelId": 1505,
     "name": "flow_temperature_at_twenty",
-    "type": "temperature"
+    "step": 1,
+    "type": "temperature_adjustment_number"
    },
    "194": {
     "capabilityId": 194,
@@ -11133,19 +11151,25 @@
    },
    "192": {
     "capabilityId": 192,
-    "category": "diag",
+    "category": "config",
     "enabled_by_default": false,
+    "highest_value": 70,
+    "lowest_value": 20,
     "modelId": 1641,
     "name": "flow_temperature_at_minus_ten",
-    "type": "temperature"
+    "step": 1,
+    "type": "temperature_adjustment_number"
    },
    "193": {
     "capabilityId": 193,
-    "category": "diag",
+    "category": "config",
     "enabled_by_default": false,
+    "highest_value": 45,
+    "lowest_value": 15,
     "modelId": 1641,
     "name": "flow_temperature_at_twenty",
-    "type": "temperature"
+    "step": 1,
+    "type": "temperature_adjustment_number"
    },
    "194": {
     "capabilityId": 194,
@@ -14382,19 +14406,25 @@
    },
    "192": {
     "capabilityId": 192,
-    "category": "diag",
+    "category": "config",
     "enabled_by_default": false,
+    "highest_value": 70,
+    "lowest_value": 20,
     "modelId": 1734,
     "name": "flow_temperature_at_minus_ten",
-    "type": "temperature"
+    "step": 1,
+    "type": "temperature_adjustment_number"
    },
    "193": {
     "capabilityId": 193,
-    "category": "diag",
+    "category": "config",
     "enabled_by_default": false,
+    "highest_value": 45,
+    "lowest_value": 15,
     "modelId": 1734,
     "name": "flow_temperature_at_twenty",
-    "type": "temperature"
+    "step": 1,
+    "type": "temperature_adjustment_number"
    },
    "194": {
     "capabilityId": 194,
@@ -17225,7 +17255,7 @@
     "capabilityId": 109,
     "category": "sensor",
     "modelId": 211,
-    "name": "boiler_water_temperature",
+    "name": "flow_water_temperature",
     "type": "temperature"
    },
    "11": {
@@ -17680,19 +17710,25 @@
    },
    "192": {
     "capabilityId": 192,
-    "category": "diag",
+    "category": "config",
     "enabled_by_default": false,
+    "highest_value": 70,
+    "lowest_value": 20,
     "modelId": 211,
     "name": "flow_temperature_at_minus_ten",
-    "type": "temperature"
+    "step": 1,
+    "type": "temperature_adjustment_number"
    },
    "193": {
     "capabilityId": 193,
-    "category": "diag",
+    "category": "config",
     "enabled_by_default": false,
+    "highest_value": 45,
+    "lowest_value": 15,
     "modelId": 211,
     "name": "flow_temperature_at_twenty",
-    "type": "temperature"
+    "step": 1,
+    "type": "temperature_adjustment_number"
    },
    "194": {
     "capabilityId": 194,
@@ -19219,7 +19255,7 @@
     "category": "sensor",
     "displayed_unit_of_measurement": "kWh",
     "modelId": 211,
-    "name": "power_consumption",
+    "name": "heating_power_consumption",
     "type": "energy"
    },
    "58": {
@@ -19236,7 +19272,7 @@
     "category": "sensor",
     "displayed_unit_of_measurement": "kWh",
     "modelId": 211,
-    "name": "power_consumption",
+    "name": "dhw_power_consumption",
     "type": "energy"
    },
    "6": {
@@ -20924,19 +20960,25 @@
    },
    "192": {
     "capabilityId": 192,
-    "category": "diag",
+    "category": "config",
     "enabled_by_default": false,
+    "highest_value": 70,
+    "lowest_value": 20,
     "modelId": 2374,
     "name": "flow_temperature_at_minus_ten",
-    "type": "temperature"
+    "step": 1,
+    "type": "temperature_adjustment_number"
    },
    "193": {
     "capabilityId": 193,
-    "category": "diag",
+    "category": "config",
     "enabled_by_default": false,
+    "highest_value": 45,
+    "lowest_value": 15,
     "modelId": 2374,
     "name": "flow_temperature_at_twenty",
-    "type": "temperature"
+    "step": 1,
+    "type": "temperature_adjustment_number"
    },
    "194": {
     "capabilityId": 194,
@@ -24195,19 +24237,25 @@
    },
    "192": {
     "capabilityId": 192,
-    "category": "diag",
+    "category": "config",
     "enabled_by_default": false,
+    "highest_value": 70,
+    "lowest_value": 20,
     "modelId": 418,
     "name": "flow_temperature_at_minus_ten",
-    "type": "temperature"
+    "step": 1,
+    "type": "temperature_adjustment_number"
    },
    "193": {
     "capabilityId": 193,
-    "category": "diag",
+    "category": "config",
     "enabled_by_default": false,
+    "highest_value": 45,
+    "lowest_value": 15,
     "modelId": 418,
     "name": "flow_temperature_at_twenty",
-    "type": "temperature"
+    "step": 1,
+    "type": "temperature_adjustment_number"
    },
    "194": {
     "capabilityId": 194,
@@ -27436,19 +27484,25 @@
    },
    "192": {
     "capabilityId": 192,
-    "category": "diag",
+    "category": "config",
     "enabled_by_default": false,
+    "highest_value": 70,
+    "lowest_value": 20,
     "modelId": 557,
     "name": "flow_temperature_at_minus_ten",
-    "type": "temperature"
+    "step": 1,
+    "type": "temperature_adjustment_number"
    },
    "193": {
     "capabilityId": 193,
-    "category": "diag",
+    "category": "config",
     "enabled_by_default": false,
+    "highest_value": 45,
+    "lowest_value": 15,
     "modelId": 557,
     "name": "flow_temperature_at_twenty",
-    "type": "temperature"
+    "step": 1,
+    "type": "temperature_adjustment_number"
    },
    "194": {
     "capabilityId": 194,
@@ -30713,19 +30767,25 @@
    },
    "192": {
     "capabilityId": 192,
-    "category": "diag",
+    "category": "config",
     "enabled_by_default": false,
+    "highest_value": 70,
+    "lowest_value": 20,
     "modelId": 56,
     "name": "flow_temperature_at_minus_ten",
-    "type": "temperature"
+    "step": 1,
+    "type": "temperature_adjustment_number"
    },
    "193": {
     "capabilityId": 193,
-    "category": "diag",
+    "category": "config",
     "enabled_by_default": false,
+    "highest_value": 45,
+    "lowest_value": 15,
     "modelId": 56,
     "name": "flow_temperature_at_twenty",
-    "type": "temperature"
+    "step": 1,
+    "type": "temperature_adjustment_number"
    },
    "194": {
     "capabilityId": 194,
@@ -33978,19 +34038,25 @@
    },
    "192": {
     "capabilityId": 192,
-    "category": "diag",
+    "category": "config",
     "enabled_by_default": false,
+    "highest_value": 70,
+    "lowest_value": 20,
     "modelId": 562,
     "name": "flow_temperature_at_minus_ten",
-    "type": "temperature"
+    "step": 1,
+    "type": "temperature_adjustment_number"
    },
    "193": {
     "capabilityId": 193,
-    "category": "diag",
+    "category": "config",
     "enabled_by_default": false,
+    "highest_value": 45,
+    "lowest_value": 15,
     "modelId": 562,
     "name": "flow_temperature_at_twenty",
-    "type": "temperature"
+    "step": 1,
+    "type": "temperature_adjustment_number"
    },
    "194": {
     "capabilityId": 194,
@@ -36782,7 +36848,7 @@
     "capabilityId": 109,
     "category": "sensor",
     "modelId": 76,
-    "name": "boiler_water_temperature",
+    "name": "flow_water_temperature",
     "type": "temperature"
    },
    "11": {
@@ -37237,19 +37303,25 @@
    },
    "192": {
     "capabilityId": 192,
-    "category": "diag",
+    "category": "config",
     "enabled_by_default": false,
+    "highest_value": 70,
+    "lowest_value": 20,
     "modelId": 76,
     "name": "flow_temperature_at_minus_ten",
-    "type": "temperature"
+    "step": 1,
+    "type": "temperature_adjustment_number"
    },
    "193": {
     "capabilityId": 193,
-    "category": "diag",
+    "category": "config",
     "enabled_by_default": false,
+    "highest_value": 45,
+    "lowest_value": 15,
     "modelId": 76,
     "name": "flow_temperature_at_twenty",
-    "type": "temperature"
+    "step": 1,
+    "type": "temperature_adjustment_number"
    },
    "194": {
     "capabilityId": 194,
@@ -38759,7 +38831,7 @@
     "category": "sensor",
     "displayed_unit_of_measurement": "kWh",
     "modelId": 76,
-    "name": "power_consumption",
+    "name": "heating_power_consumption",
     "type": "energy"
    },
    "58": {
@@ -38776,7 +38848,7 @@
     "category": "sensor",
     "displayed_unit_of_measurement": "kWh",
     "modelId": 76,
-    "name": "power_consumption",
+    "name": "dhw_power_consumption",
     "type": "energy"
    },
    "6": {
@@ -40498,19 +40570,25 @@
    },
    "192": {
     "capabilityId": 192,
-    "category": "diag",
+    "category": "config",
     "enabled_by_default": false,
+    "highest_value": 70,
+    "lowest_value": 20,
     "modelId": 999999,
     "name": "flow_temperature_at_minus_ten",
-    "type": "temperature"
+    "step": 1,
+    "type": "temperature_adjustment_number"
    },
    "193": {
     "capabilityId": 193,
-    "category": "diag",
+    "category": "config",
     "enabled_by_default": false,
+    "highest_value": 45,
+    "lowest_value": 15,
     "modelId": 999999,
     "name": "flow_temperature_at_twenty",
-    "type": "temperature"
+    "step": 1,
+    "type": "temperature_adjustment_number"
    },
    "194": {
     "capabilityId": 194,
