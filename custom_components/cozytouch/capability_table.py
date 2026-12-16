@@ -1644,15 +1644,18 @@ CAPABILITIES: dict[int, Entity] = {
         category=CapabilityCategory.DIAG,
     ),
     230: Entity(
+        # A select over what 223 (or 105012) declares; see docs/decisions.md.
         name="dhw_operating_mode",
-        type=CapabilityType.STRING,
+        type=CapabilityType.SELECT,
+        icon="mdi:clock-outline",
         reads_as={
             "0": "heat",
             "1": "scheduled_heat",
             "2": "off_peak_heat",
+            "3": "self_consumption_heat",
         },
-        category=CapabilityCategory.DIAG,
-        enabled_by_default=False,
+        extra={"operatingRangesCapabilityIds": (223, 105012)},
+        enabled_by_default=True,
     ),
     231: Entity(
         name="target_temperature",

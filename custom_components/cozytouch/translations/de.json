@@ -246,6 +246,17 @@
             "override_total_time": { "name": "Gesamtdauer der Übersteuerung" },
             "override_total_time_z1": { "name": "Gesamtdauer der Übersteuerung Z1" },
             "override_total_time_z2": { "name": "Gesamtdauer der Übersteuerung Z2" },
+            "dhw_operating_mode":
+            {
+                "name": "Warmwasser-Betriebsart",
+                "state":
+                {
+                    "heat": "Dauerhaft",
+                    "scheduled_heat": "Während der Zeitprogramme",
+                    "off_peak_heat": "In der Niedertarifzeit",
+                    "self_consumption_heat": "Bei Eigenverbrauch"
+                }
+            },
             "domestic_hot_water_mode":
             {
                 "name": "Warmwasser-Modus",
@@ -496,7 +507,6 @@
             "cooling_temperature_max":  { "name": "Max. Kühltemperatur" },
             "cooling_temperature_min":  { "name": "Min. Kühltemperatur" },
             "dhw_estimation_supported": { "name": "Warmwasser-Schätzung unterstützt" },
-            "dhw_operating_mode":       { "name": "Warmwasser-Betriebsart" },
             "dhw_heating_demand":       { "name": "Warmwasser-Heizbedarf" },
             "dhw_instant_power":        { "name": "Warmwasser-Momentanleistung" },
             "dhw_panel_capabilities":   { "name": "Fähigkeiten des Warmwasser-Bedienfelds" },

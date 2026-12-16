@@ -9,7 +9,14 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .capability import describe_capability_value
-from .const import DOMAIN, SERVICE_VALUES, declared_dhw_modes, narrowed_modes
+from .capability_table import CAPABILITIES
+from .const import (
+    DOMAIN,
+    SERVICE_VALUES,
+    declared_dhw_modes,
+    declared_operating_ranges,
+    narrowed_modes,
+)
 from .hub import (
     CozytouchConfigEntry,
     CozytouchDeviceEntity,
@@ -88,6 +95,25 @@ class CozytouchSelect(SelectEntity, CozytouchSensor):
         modelInfos = self.coordinator.get_model_infos()
         if "modelList" in capability and capability.modelList in modelInfos:
             self._list = modelInfos.get(capability.modelList, None)
+        elif "operatingRangesCapabilityIds" in capability:
+            # The row's own table, narrowed by the first mask the tank reports.
+            # See docs/decisions.md.
+            row = CAPABILITIES[capability.capabilityId]
+            declared = next(
+                (
+                    value
+                    for value in (
+                        self.coordinator.get_capability_value(capabilityId, None)
+                        for capabilityId in capability.operatingRangesCapabilityIds
+                    )
+                    if value is not None
+                ),
+                None,
+            )
+            self._list = declared_operating_ranges(
+                {int(key): option for key, option in (row.reads_as or {}).items()},
+                declared,
+            )
         else:
             self._list = {-1: "Undefined"}
 

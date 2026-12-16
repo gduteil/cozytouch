@@ -4913,7 +4913,8 @@ select offered it.
 
 - The `OVERRIDES` the mask now reproduces stay until each model's 105011 is
   seen, 1954-1957 first : no dump of them has it.
-- 230, permanent or scheduled heating, is #207's. The Lineo adds a reading
+- 230, permanent or scheduled heating, is a select now : see *The operating
+  range is a select over 223*, below. The Lineo adds a reading
   for it : 105012 = 3 (permanently, schedule), a mask the corpus did not
   have ; 230 = 0, which the app shows as "Chauffe autorisée en permanence"
   and, on its Prog tab, "Horaires personnalisés : OFF". The prog sensors
@@ -4922,6 +4923,53 @@ select offered it.
   of charge in % (0-100) and the Lineo reports 75 on both, but the app shows
   no V40 anywhere to check a reading against.
 - Only model 1959 was seen. Other tanks get the entity from row 87.
+
+## The operating range is a select over 223
+
+230 says when a tank may heat : 0 permanently, 1 during the programmed
+slots, 2 on the off-peak signal, 3 on solar self-consumption (the
+catalogue's `DHW_stOperatingRangeMode`). The app writes it : it is the
+"constant heating allowed" toggle, and the catalogue marks it writable
+(`accessType` 7). The mapping only read it, as a diagnostic sensor that was
+off by default, so a tank could not be told to heat outside its slots from
+Home Assistant.
+
+Read on 2026-12-16 from an Explorer V5 270 L (model 1642), the app beside
+it : 230 = 1, 223 = 3, 105012 = 15, and the app offers two ranges,
+permanently and during the slots. Written from Home Assistant the same day :
+230 = 0 and back to 1, both accepted and read back within a poll, nothing
+in `writeRefusals`, and the device's own modification time of 230 moved with
+each write. Permanently allows heating, it does not force it : outside the
+slots, with the target at 60 °C and the middle probe at 54.6 °C, the tank
+did not start within 10 minutes ; nor, at 22:00, with the target at 55 °C and
+the probe at 51.6 °C (271 still at 83 %) within 20 minutes. On a tank that
+has been drawn down it does start : on 2026-12-17 at 23:00, outside the
+slots, with the target at 55 °C, the probe at 14.9 °C and 271 at 10 %, 99
+(heating) was on at the first poll after the write, within 57 seconds, and
+the tank drew 277 W two minutes later. Written back to 1 five minutes on, 99
+was off within 15 seconds.
+- **The options are 230's own table, narrowed by a mask.** 223
+  (`DHW_stOperatingRangeCapabilities`) and 105012, its static twin, sum
+  1, 2, 4 and 8 for the same four ranges. Row 230 names both as
+  `operatingRangesCapabilityIds` ; the select reads the first one the tank
+  reports, through `declared_operating_ranges`.
+- **223 before 105012**, because 223 is what the app offers : the Explorer's
+  105012 = 15 would add off-peak and self-consumption, which need a signal
+  wired to the tank. The Lineo reports no 223, and its 105012 = 3 gives the
+  same two choices.
+- Without either mask, or with one naming none of the four, the whole table
+  stands, the way 87 keeps its table without 105011.
+- **3, self-consumption, joins the table.** It is the catalogue's fourth
+  member and 223 has a bit for it ; the sensor knew three.
+- **On by default, no category**, like 87 : it is a control on the app's own
+  screen, not a diagnostic.
+
+### What it costs an existing install
+
+The sensor `…_dhw_operating_mode` goes unavailable and a select of the same
+name arrives : the entity is registered under the other platform, so it is a
+new entity id. Its translation key moves from `sensor` to `select`, with the
+four states.
 
 ## The V40 setpoints are read-only percentages (issue #216)
 

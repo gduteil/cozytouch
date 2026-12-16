@@ -169,3 +169,30 @@ def declared_dhw_modes(modes: dict[int, str], declared: str | None) -> dict[int,
     mask = int(float(declared))
     found = {value: option for bit, value, option in DHW_MODE_MASKS if bit & mask}
     return found or modes
+
+
+# What 223 / 105012 declare, as (mask bit, value written to 230). The masks
+# number the ranges 1, 2, 4, 8 where 230 numbers them 0 to 3. See
+# docs/decisions.md.
+OPERATING_RANGE_MASKS = (
+    (1, 0),
+    (2, 1),
+    (4, 2),
+    (8, 3),
+)
+
+
+def declared_operating_ranges(
+    ranges: dict[int, str], declared: str | None
+) -> dict[int, str]:
+    """The heating ranges the tank declares, every range where it says nothing."""
+    if declared is None:
+        return ranges
+
+    mask = int(float(declared))
+    found = {
+        value: ranges[value]
+        for bit, value in OPERATING_RANGE_MASKS
+        if bit & mask and value in ranges
+    }
+    return found or ranges
