@@ -246,6 +246,17 @@
             "override_total_time": { "name": "Dérogation — durée" },
             "override_total_time_z1": { "name": "Dérogation — durée Z1" },
             "override_total_time_z2": { "name": "Dérogation — durée Z2" },
+            "dhw_operating_mode":
+            {
+                "name": "Mode de fonctionnement eau chaude",
+                "state":
+                {
+                    "heat": "En permanence",
+                    "scheduled_heat": "Pendant les plages programmées",
+                    "off_peak_heat": "En heures creuses",
+                    "self_consumption_heat": "En autoconsommation"
+                }
+            },
             "domestic_hot_water_mode":
             {
                 "name": "Mode eau chaude",
@@ -496,7 +507,6 @@
             "cooling_temperature_max":  { "name": "Consigne froid max" },
             "cooling_temperature_min":  { "name": "Consigne froid min" },
             "dhw_estimation_supported": { "name": "Estimation eau chaude disponible" },
-            "dhw_operating_mode":       { "name": "Mode de fonctionnement eau chaude" },
             "dhw_heating_demand":       { "name": "Besoin Chauffage ECS" },
             "dhw_instant_power":        { "name": "Puissance Instantanée ECS" },
             "dhw_panel_capabilities":   { "name": "Capacités du panneau eau chaude" },

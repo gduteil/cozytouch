@@ -69,6 +69,10 @@ overturn one, edit the line here in the same pull request.
   `Heating circuit`. `docs/decisions.md`.
 - **Atlantic named eleven hot-water ids once**, on gduteil/cozytouch#129
   (234-288). Check that list before reverse-engineering an id in that range.
+- **230 is the tank's operating range and it takes a write** : 0 permanently,
+  1 during the slots ; the app's "constant heating allowed" toggle. 223 (or
+  105012) says which ranges to offer. Explorer V5 model 1642, 2026-12-16.
+  `docs/decisions.md`, *The operating range is a select over 223*.
 
 ## Rejected — do not re-propose
 

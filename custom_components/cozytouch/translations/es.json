@@ -246,6 +246,17 @@
             "override_total_time": { "name": "Duración total de la anulación" },
             "override_total_time_z1": { "name": "Duración total de la anulación Z1" },
             "override_total_time_z2": { "name": "Duración total de la anulación Z2" },
+            "dhw_operating_mode":
+            {
+                "name": "Modo de funcionamiento ACS",
+                "state":
+                {
+                    "heat": "Permanentemente",
+                    "scheduled_heat": "Durante la programación",
+                    "off_peak_heat": "En horas valle",
+                    "self_consumption_heat": "En autoconsumo"
+                }
+            },
             "domestic_hot_water_mode":
             {
                 "name": "Modo de agua caliente sanitaria",
@@ -496,7 +507,6 @@
             "cooling_temperature_max":  { "name": "Temperatura máx. de frío" },
             "cooling_temperature_min":  { "name": "Temperatura mín. de frío" },
             "dhw_estimation_supported": { "name": "Estimación de ACS admitida" },
-            "dhw_operating_mode":       { "name": "Modo de funcionamiento ACS" },
             "dhw_heating_demand":       { "name": "Demanda de calentamiento ACS" },
             "dhw_instant_power":        { "name": "Potencia instantánea ACS" },
             "dhw_panel_capabilities":   { "name": "Capacidades del panel ACS" },

@@ -1718,11 +1718,15 @@
    },
    "230": {
     "capabilityId": 230,
-    "category": "diag",
-    "enabled_by_default": false,
+    "category": "sensor",
+    "icon": "mdi:clock-outline",
     "modelId": 1381,
     "name": "dhw_operating_mode",
-    "type": "string"
+    "operatingRangesCapabilityIds": [
+     223,
+     105012
+    ],
+    "type": "select"
    },
    "231": {
     "capabilityId": 231,
@@ -4970,11 +4974,15 @@
    },
    "230": {
     "capabilityId": 230,
-    "category": "diag",
-    "enabled_by_default": false,
+    "category": "sensor",
+    "icon": "mdi:clock-outline",
     "modelId": 1457,
     "name": "dhw_operating_mode",
-    "type": "string"
+    "operatingRangesCapabilityIds": [
+     223,
+     105012
+    ],
+    "type": "select"
    },
    "231": {
     "capabilityId": 231,
@@ -8218,11 +8226,15 @@
    },
    "230": {
     "capabilityId": 230,
-    "category": "diag",
-    "enabled_by_default": false,
+    "category": "sensor",
+    "icon": "mdi:clock-outline",
     "modelId": 1505,
     "name": "dhw_operating_mode",
-    "type": "string"
+    "operatingRangesCapabilityIds": [
+     223,
+     105012
+    ],
+    "type": "select"
    },
    "231": {
     "capabilityId": 231,
@@ -11483,11 +11495,15 @@
    },
    "230": {
     "capabilityId": 230,
-    "category": "diag",
-    "enabled_by_default": false,
+    "category": "sensor",
+    "icon": "mdi:clock-outline",
     "modelId": 1641,
     "name": "dhw_operating_mode",
-    "type": "string"
+    "operatingRangesCapabilityIds": [
+     223,
+     105012
+    ],
+    "type": "select"
    },
    "231": {
     "capabilityId": 231,
@@ -14730,11 +14746,15 @@
    },
    "230": {
     "capabilityId": 230,
-    "category": "diag",
-    "enabled_by_default": false,
+    "category": "sensor",
+    "icon": "mdi:clock-outline",
     "modelId": 1734,
     "name": "dhw_operating_mode",
-    "type": "string"
+    "operatingRangesCapabilityIds": [
+     223,
+     105012
+    ],
+    "type": "select"
    },
    "231": {
     "capabilityId": 231,
@@ -18045,11 +18065,15 @@
    },
    "230": {
     "capabilityId": 230,
-    "category": "diag",
-    "enabled_by_default": false,
+    "category": "sensor",
+    "icon": "mdi:clock-outline",
     "modelId": 211,
     "name": "dhw_operating_mode",
-    "type": "string"
+    "operatingRangesCapabilityIds": [
+     223,
+     105012
+    ],
+    "type": "select"
    },
    "231": {
     "capabilityId": 231,
@@ -21274,11 +21298,15 @@
    },
    "230": {
     "capabilityId": 230,
-    "category": "diag",
-    "enabled_by_default": false,
+    "category": "sensor",
+    "icon": "mdi:clock-outline",
     "modelId": 2374,
     "name": "dhw_operating_mode",
-    "type": "string"
+    "operatingRangesCapabilityIds": [
+     223,
+     105012
+    ],
+    "type": "select"
    },
    "231": {
     "capabilityId": 231,
@@ -24543,11 +24571,15 @@
    },
    "230": {
     "capabilityId": 230,
-    "category": "diag",
-    "enabled_by_default": false,
+    "category": "sensor",
+    "icon": "mdi:clock-outline",
     "modelId": 418,
     "name": "dhw_operating_mode",
-    "type": "string"
+    "operatingRangesCapabilityIds": [
+     223,
+     105012
+    ],
+    "type": "select"
    },
    "231": {
     "capabilityId": 231,
@@ -27784,11 +27816,15 @@
    },
    "230": {
     "capabilityId": 230,
-    "category": "diag",
-    "enabled_by_default": false,
+    "category": "sensor",
+    "icon": "mdi:clock-outline",
     "modelId": 557,
     "name": "dhw_operating_mode",
-    "type": "string"
+    "operatingRangesCapabilityIds": [
+     223,
+     105012
+    ],
+    "type": "select"
    },
    "231": {
     "capabilityId": 231,
@@ -31061,11 +31097,15 @@
    },
    "230": {
     "capabilityId": 230,
-    "category": "diag",
-    "enabled_by_default": false,
+    "category": "sensor",
+    "icon": "mdi:clock-outline",
     "modelId": 56,
     "name": "dhw_operating_mode",
-    "type": "string"
+    "operatingRangesCapabilityIds": [
+     223,
+     105012
+    ],
+    "type": "select"
    },
    "231": {
     "capabilityId": 231,
@@ -34326,11 +34366,15 @@
    },
    "230": {
     "capabilityId": 230,
-    "category": "diag",
-    "enabled_by_default": false,
+    "category": "sensor",
+    "icon": "mdi:clock-outline",
     "modelId": 562,
     "name": "dhw_operating_mode",
-    "type": "string"
+    "operatingRangesCapabilityIds": [
+     223,
+     105012
+    ],
+    "type": "select"
    },
    "231": {
     "capabilityId": 231,
@@ -37585,11 +37629,15 @@
    },
    "230": {
     "capabilityId": 230,
-    "category": "diag",
-    "enabled_by_default": false,
+    "category": "sensor",
+    "icon": "mdi:clock-outline",
     "modelId": 76,
     "name": "dhw_operating_mode",
-    "type": "string"
+    "operatingRangesCapabilityIds": [
+     223,
+     105012
+    ],
+    "type": "select"
    },
    "231": {
     "capabilityId": 231,
@@ -40846,11 +40894,15 @@
    },
    "230": {
     "capabilityId": 230,
-    "category": "diag",
-    "enabled_by_default": false,
+    "category": "sensor",
+    "icon": "mdi:clock-outline",
     "modelId": 999999,
     "name": "dhw_operating_mode",
-    "type": "string"
+    "operatingRangesCapabilityIds": [
+     223,
+     105012
+    ],
+    "type": "select"
    },
    "231": {
     "capabilityId": 231,

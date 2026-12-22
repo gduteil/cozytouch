@@ -246,6 +246,17 @@
             "override_total_time": { "name": "Durata totale della forzatura" },
             "override_total_time_z1": { "name": "Durata totale della forzatura Z1" },
             "override_total_time_z2": { "name": "Durata totale della forzatura Z2" },
+            "dhw_operating_mode":
+            {
+                "name": "Modalità di funzionamento ACS",
+                "state":
+                {
+                    "heat": "Sempre",
+                    "scheduled_heat": "Durante la programmazione",
+                    "off_peak_heat": "Nelle fasce orarie ridotte",
+                    "self_consumption_heat": "In autoconsumo"
+                }
+            },
             "domestic_hot_water_mode":
             {
                 "name": "Modalità acqua calda sanitaria",
@@ -496,7 +507,6 @@
             "cooling_temperature_max":  { "name": "Temperatura max. raffrescamento" },
             "cooling_temperature_min":  { "name": "Temperatura min. raffrescamento" },
             "dhw_estimation_supported": { "name": "Stima ACS supportata" },
-            "dhw_operating_mode":       { "name": "Modalità di funzionamento ACS" },
             "dhw_heating_demand":       { "name": "Richiesta di riscaldamento ACS" },
             "dhw_instant_power":        { "name": "Potenza istantanea ACS" },
             "dhw_panel_capabilities":   { "name": "Capacità del pannello ACS" },

@@ -246,6 +246,17 @@
             "override_total_time": { "name": "Override Total Time" },
             "override_total_time_z1": { "name": "Override Total Time Z1" },
             "override_total_time_z2": { "name": "Override Total Time Z2" },
+            "dhw_operating_mode":
+            {
+                "name": "DHW Operating Mode",
+                "state":
+                {
+                    "heat": "Permanently",
+                    "scheduled_heat": "During the schedule",
+                    "off_peak_heat": "During off-peak hours",
+                    "self_consumption_heat": "On solar self-consumption"
+                }
+            },
             "domestic_hot_water_mode":
             {
                 "name": "Domestic Hot Water Mode",
@@ -496,7 +507,6 @@
             "cooling_temperature_max":  { "name": "Cooling Temperature Max" },
             "cooling_temperature_min":  { "name": "Cooling Temperature Min" },
             "dhw_estimation_supported": { "name": "DHW Estimation Supported" },
-            "dhw_operating_mode":       { "name": "DHW Operating Mode" },
             "dhw_heating_demand":       { "name": "DHW Heating Demand" },
             "dhw_instant_power":        { "name": "DHW Instant Power" },
             "dhw_panel_capabilities":   { "name": "DHW Panel Capabilities" },
