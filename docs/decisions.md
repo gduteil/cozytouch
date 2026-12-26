@@ -4836,6 +4836,40 @@ the fork's documented capability values and its fixture, and says so.
   is null ; that is a change to the table with its own evidence, not part of
   this one.
 
+## Consumption: keep the reported scopes and calendar days
+
+A later diagnostic for an installation with a thermodynamic water heater,
+an electric radiator and a towel rail contains four distinct daily series:
+category 1/type 1/unit 1 for two individually labelled heating zones;
+category 2/type 1/unit 1 for DHW electricity; and category 2/type 4/unit 2
+for hot-water volume. This provides evidence for splitting these categories,
+rather than subtracting one aggregate from another. No meaning is inferred
+for other categories or units. A zone is not necessarily a single appliance.
+
+Keep the existing setup aggregate for compatibility. Separate series are
+keyed by category, type, unit, zone and device ids, not labels. An unidentified
+scope remains an installation-level scope; it is not assigned to a device.
+Exact duplicate tariff/profile rows are deduplicated and conflicting rows
+or overlapping total/tariff rows are omitted rather than counted twice.
+The synthetic regression data is not the contributor's household data.
+
+A live entity's state timestamp is when Home Assistant receives it, not
+when Atlantic measured it. To avoid moving late readings to the wrong day,
+the new display entities deliberately have no state class. For Energy,
+use the external-statistics API with a stable `cozytouch:` id, cumulative
+sum, and the original calendar date. Each known day has a baseline and a
+final-hour bucket in the installation's stored timezone, including DST
+days. No hourly consumption shape is claimed. Only completed days are
+imported. A versioned per-entry Store keeps the dated ledger across rolling
+windows and restarts; any revision or backfill rebuilds the affected series
+from that ledger. Recorder upserts the same id/hour instead of adding it.
+No SQL or additional cloud requests are required.
+
+The endpoint's retention limit is unknown. A missing day is not zero, and
+a setup-level series may overlap zone/device-level series. Do not select
+overlapping sources in Energy. No attempt is made to reconstruct earlier
+unavailable dates from monthly totals.
+
 ## Which room readings sit in the main section, and which in Diagnostic
 
 Decided by the maintainer on 2026-10-01, from the room page of the HUB

@@ -36,6 +36,13 @@ from homeassistant.util import dt as dt_util
 from . import consumption, faults
 from .capability import describe_capability_value, read_setpoint
 from .const import DOMAIN, CozytouchCapabilityVariableType
+from .consumption_series import (
+    SeriesKey,
+    calendar_date,
+    daily_series,
+    series_identifier,
+    series_scope,
+)
 from .hub import (
     CozytouchConfigEntry,
     CozytouchDeviceEntity,
@@ -97,6 +104,9 @@ async def async_setup_entry(
     # The setup's, not a device's, so under no subentry.
     if consumed := consumption_sensors(config_entry):
         async_add_entities(consumed, False)
+
+    if readings := daily_consumption_sensors(config_entry):
+        async_add_entities(readings, False)
 
 
 class CozytouchSensor(SensorEntity, CozytouchDeviceEntity):
@@ -737,6 +747,83 @@ class CozytouchConsumptionSensor(CoordinatorEntity, SensorEntity):
             return None
 
         return datetime.datetime.fromtimestamp(day.date, tz=datetime.UTC)
+
+
+
+def daily_consumption_sensors(config_entry: CozytouchConfigEntry) -> list:
+    """Expose the reported series independently, with their actual reading date."""
+    return [
+        CozytouchDailyConsumptionSensor(config_entry, key, data)
+        for key, data in daily_series(
+            config_entry.runtime_data.account.consumptions
+        ).items()
+        if data.quantities
+    ]
+
+
+class CozytouchDailyConsumptionSensor(CoordinatorEntity, SensorEntity):
+    """The latest valid dated reading; only external stats drive Energy."""
+
+    _attr_has_entity_name = True
+    _attr_should_poll = False
+    # Deliberately no state_class: recording the live update as energy would
+    # attribute a completed day's reading to the time it reached Home Assistant.
+
+    def __init__(self, config_entry: CozytouchConfigEntry, key: SeriesKey, data):
+        """Create a stable entity for a category and zone/device scope."""
+        runtime = config_entry.runtime_data
+        super().__init__(runtime.coordinator)
+        self._account = runtime.account
+        self._key = key
+        identifier = series_identifier(key)
+        unit = UnitOfVolume.LITERS if key.kind == 4 else UnitOfEnergy.KILO_WATT_HOUR
+        device_class = (
+            SensorDeviceClass.WATER if key.kind == 4 else SensorDeviceClass.ENERGY
+        )
+        translation_key = (
+            "daily_dhw_water" if key.kind == 4 else
+            "daily_dhw_energy" if key.category == 2 else "daily_heating_energy"
+        )
+        self.entity_description = SensorEntityDescription(
+            key=f"daily_{identifier}",
+            translation_key=translation_key,
+            device_class=device_class,
+            native_unit_of_measurement=unit,
+        )
+        self._attr_translation_placeholders = {"scope": series_scope(key, data)}
+        self._attr_unique_id = (
+            f"{DOMAIN}_{config_entry.entry_id}_daily_{identifier}"
+        )
+        self._attr_device_info = DeviceInfo(
+            identifiers={(DOMAIN, config_entry.entry_id)},
+            manufacturer="Atlantic",
+            name=runtime.account.setup.get("name") or "Cozytouch",
+            model="Installation",
+        )
+
+    def _latest(self):
+        series = daily_series(self._account.consumptions).get(self._key)
+        if series is None or not series.quantities:
+            return None
+        timestamp = max(series.quantities)
+        return timestamp, series.quantities[timestamp]
+
+    @property
+    def available(self) -> bool:
+        """A missing series is unavailable, not zero."""
+        return super().available and self._latest() is not None
+
+    @property
+    def native_value(self) -> float | None:
+        """The latest valid quantity, even when it is for an earlier day."""
+        latest = self._latest()
+        return float(latest[1]) if latest is not None else None
+
+    @property
+    def extra_state_attributes(self) -> dict[str, str] | None:
+        """Which day the reading describes."""
+        latest = self._latest()
+        return {"consumption_date": calendar_date(latest[0])} if latest else None
 
 
 def _unit(device_class, state_class, unit):

@@ -1,6 +1,9 @@
 {
   "domain": "cozytouch",
   "name": "Atlantic Cozytouch",
+  "after_dependencies": [
+    "recorder"
+  ],
   "codeowners": [
     "@gduteil",
     "@mathieuletyrant"
