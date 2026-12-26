@@ -69,6 +69,7 @@ def _read_mode(entity, overrideKey, override, modeKey, tableKey) -> str | None:
 PRESET_BASIC = "basic"
 PRESET_PROG = "prog"
 PRESET_OVERRIDE = "override"
+PRESET_FROST = "frost"
 
 # The effective mode capability uses the same value scale as the requested mode,
 # so it is read through the model's HVACModes and then translated. HVACMode.AUTO
@@ -150,6 +151,8 @@ class CozytouchClimate(ClimateEntity, CozytouchSensor):
 
         self._native_value = 0
         self._current_value = None
+        # The setpoint to go back to when leaving frost protection
+        self._comfort_value = None
         self._attr_native_step = 0.5
         # The device states its own setpoint granularity, so prefer it over the
         # hardcoded half degree when it reports one
@@ -273,6 +276,13 @@ class CozytouchClimate(ClimateEntity, CozytouchSensor):
             if PRESET_NONE not in self._attr_preset_modes :
                 self._attr_preset_mode = PRESET_BASIC
 
+        if self._frost_temperature() is not None:
+            self._attr_supported_features |= ClimateEntityFeature.PRESET_MODE
+            if PRESET_NONE not in self._attr_preset_modes:
+                self._attr_preset_modes.insert(0, PRESET_NONE)
+                self._attr_preset_mode = PRESET_NONE
+            self._attr_preset_modes.append(PRESET_FROST)
+
         # Away is shown, not chosen : it is listed while an absence is under
         # way, and the switch or the service sets it. See docs/decisions.md.
         self._presets_at_home = list(self._attr_preset_modes)
@@ -282,6 +292,26 @@ class CozytouchClimate(ClimateEntity, CozytouchSensor):
                 self._presets_at_home = [PRESET_NONE]
                 self._attr_preset_modes = [PRESET_NONE]
                 self._attr_preset_mode = PRESET_NONE
+
+    def _frost_temperature(self) -> float | None:
+        """The frost protection setpoint the device states, if it is offered."""
+        capabilityId = self._capability.get("frostCapabilityId")
+        if not capabilityId:
+            return None
+        value = float(self.coordinator.get_capability_value(capabilityId, "0"))
+        return value if value > 0 else None
+
+    def _read_frost(self) -> None:
+        """Frost protection is a setpoint, so the preset is read from it."""
+        frost = self._frost_temperature()
+        if frost is None:
+            return
+        if self._attr_preset_mode == PRESET_FROST:
+            self._attr_preset_mode = PRESET_NONE
+        if self._native_value == frost:
+            self._attr_preset_mode = PRESET_FROST
+        elif self._native_value is not None:
+            self._comfort_value = self._native_value
 
     @callback
     def _handle_coordinator_update(self) -> None:  # noqa: C901
@@ -446,6 +476,9 @@ class CozytouchClimate(ClimateEntity, CozytouchSensor):
             else:
                 self._attr_preset_mode = PRESET_PROG
 
+        if "frostCapabilityId" in self._capability:
+            self._read_frost()
+
         if self._presets_at_home and self.coordinator.reports_absence():
             if self.coordinator.absence_under_way():
                 self._attr_preset_modes = [*self._presets_at_home, PRESET_AWAY]
@@ -572,8 +605,41 @@ class CozytouchClimate(ClimateEntity, CozytouchSensor):
         if preset_mode == PRESET_AWAY:
             return
 
-        await self._write_preset(preset_mode)
+        if preset_mode == PRESET_FROST:
+            await self._write_frost()
+        else:
+            leaving_frost = (
+                getattr(self, "_attr_preset_mode", None) == PRESET_FROST
+            )
+            await self._write_preset(preset_mode)
+            # The programme brings its own setpoint
+            if leaving_frost and preset_mode != PRESET_PROG:
+                # Nothing remembered after a restart : the lowest setpoint
+                await self.coordinator.set_capability_value(
+                    self._capability.targetCapabilityId,
+                    str(self._comfort_value or self._attr_min_temp),
+                )
         await self.coordinator.async_request_refresh()
+
+    async def _write_frost(self) -> None:
+        """Turn the heater on if it is off, then write the frost setpoint."""
+        frost = self._frost_temperature()
+        if frost is None:
+            return
+        # As for a setpoint typed under the programme
+        if self._attr_preset_mode == PRESET_PROG:
+            await self._write_preset(PRESET_OVERRIDE)
+        if self._attr_hvac_mode == HVACMode.OFF:
+            for value, mode in self._modelInfos.HVACModes.items():
+                if mode == HVACMode.HEAT:
+                    await self.coordinator.set_capability_value(
+                        self._capability.capabilityId, str(value)
+                    )
+                    break
+        await self.coordinator.set_capability_value(
+            self._capability.targetCapabilityId, str(frost)
+        )
+        self._attr_preset_mode = PRESET_FROST
 
     async def _write_preset(self, preset_mode):
         """Write a preset, leaving the read-back to the caller."""

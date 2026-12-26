@@ -4948,3 +4948,28 @@ had no other row and is gone.
 
 Existing installs see the two numbers go unavailable and two sensors appear,
 off. A V40 control on an app screen would make one of them a setting again.
+
+## Frost protection is a preset, not a lower minimum
+
+The Cozytouch app's frost protection on a room heated by electric radiators is
+a write of 103199 `antifrost_temperature` into the setpoint, 40. Seen on
+Sauter radiators behind a CozyBox (#172's setup), reading the capabilities
+before and after the app's button : 40 went from 21.5 to 7, 153 from 1 to 0,
+7 stayed on heat, and 160 stayed at 12.
+
+Lowering `min_temp` to 103199 was tried first and dropped : the dial then
+offers 7.5 to 11.5, and a radiator sent 8.5 kept its setpoint. So the minimum
+stays what 160 says, and the value below it is reached by the `frost` preset.
+The preset is read back from the setpoint, so one set in the app shows too.
+
+Selecting it on a stopped radiator turns it on first : a protection that
+leaves the heater off protects nothing. Leaving it writes the last setpoint
+seen, or the lowest one after a restart.
+
+Under the programme it takes the override first, as a typed setpoint does.
+How long the override holds 7 before the programme takes the setpoint back was
+not measured.
+
+Only for rooms `heated_only` answers : nothing was read on heat pumps,
+boilers, towel rails or a programmed room. 103034 bit 16 is not asked for, as
+for the 103199 sensor.
