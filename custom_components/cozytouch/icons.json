@@ -6,6 +6,13 @@
             "hot_water_program": { "default": "mdi:calendar-clock" }
         },
         "climate": {
+            "room": {
+                "state_attributes": {
+                    "preset_mode": {
+                        "state": { "frost": "mdi:snowflake-thermometer" }
+                    }
+                }
+            },
             "air_conditioner": {
                 "state_attributes": {
                     "fan_mode": {

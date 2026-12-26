@@ -100,7 +100,8 @@
                         {
                             "basic": "Básico",
                             "prog": "Prog",
-                            "override": "Anulación"
+                            "override": "Anulación",
+                            "frost": "Antihielo"
                         }
                     },
                     "swing_mode":

@@ -560,6 +560,8 @@ def apply_capabilities(
         modelInfos.quietModeAvailable = False
         modelInfos.swingModeAvailable = False
         modelInfos.coolingAvailable = False
+        # Offered as a preset. See docs/decisions.md.
+        modelInfos.frostPresetAvailable = True
 
     for key, capabilityId in _SPEED_SET_IDS.items():
         if key not in modelInfos:

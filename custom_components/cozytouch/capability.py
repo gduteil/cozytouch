@@ -139,6 +139,11 @@ def _room_entity(
         _wire_override(capability)
     if 177 in availableCapabilityIds and modelInfos.get("coolingAvailable", True):
         _wire_cooling(capability)
+    if (
+        modelInfos.get("frostPresetAvailable", False)
+        and 103199 in availableCapabilityIds
+    ):
+        capability.frostCapabilityId = 103199
     _wire_presets(capability, modelInfos, availableCapabilityIds)
 
 

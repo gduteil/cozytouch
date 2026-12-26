@@ -100,7 +100,8 @@
                         {
                             "basic": "Basis",
                             "prog": "Prog",
-                            "override": "Übersteuerung"
+                            "override": "Übersteuerung",
+                            "frost": "Frostschutz"
                         }
                     },
                     "swing_mode":

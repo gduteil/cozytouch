@@ -100,7 +100,8 @@
                         {
                             "basic": "Base",
                             "prog": "Prog",
-                            "override": "Forzatura"
+                            "override": "Forzatura",
+                            "frost": "Antigelo"
                         }
                     },
                     "swing_mode":

@@ -100,7 +100,8 @@
                         {
                             "basic": "Basique",
                             "prog": "Prog",
-                            "override": "Dérogation"
+                            "override": "Dérogation",
+                            "frost": "Hors-gel"
                         }
                     },
                     "swing_mode":

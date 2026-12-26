@@ -138,6 +138,7 @@ class ModelInfos(AttributeDict):
     quietModeAvailable: bool
     swingModeAvailable: bool
     coolingAvailable: bool
+    frostPresetAvailable: bool
     awayModeTemperatureAvailable: bool
     ecoModeAvailable: bool
     overrideModeAvailable: bool
@@ -183,6 +184,7 @@ class CapabilityInfos(AttributeDict):
     stepCapabilityId: int
     hvacActionCapabilityId: int
     heatingActiveCapabilityId: int
+    frostCapabilityId: int
     airCirculationCapabilityId: int
     systemServiceCapabilityId: int
     progCapabilityId: int
