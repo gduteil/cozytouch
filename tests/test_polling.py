@@ -188,6 +188,7 @@ def coordinator_over(account, hubs):
     coordinator._account = account
     coordinator._hubs = hubs
     coordinator._settle_unsubs = []
+    coordinator.consumption_history = None
     coordinator.hass = None
     # No entry, so the poll publishes without looking for faults to report.
     coordinator._entry = None

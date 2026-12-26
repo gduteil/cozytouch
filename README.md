@@ -20,7 +20,9 @@ not see.
   and editable from Home Assistant.
 - ✈️ **Away mode** for the whole account, set in one action.
 - ⚡ **Today's consumption** (energy, peak and off-peak, cost, water) where the
-  installation reports it.
+  installation reports it. Separate heating-zone and hot-water readings,
+  plus dated daily statistics for the Energy dashboard, where the API
+  reports those series.
 - 🚨 **Faults** raised in Repairs, in Atlantic's own words.
 - 🌍 **English, French, Spanish, German and Italian**, following Home
   Assistant's language.
@@ -96,6 +98,33 @@ Copy `custom_components/cozytouch` into your Home Assistant config directory
 Add or remove a device later from the integration page. The poll interval is
 under `Configure`, from 15 seconds to 10 minutes. Going below a minute buys
 little: Atlantic's cloud hears from your hardware on its own schedule.
+
+### Consumption in the Energy dashboard
+
+When the daily answer identifies heating zones or domestic hot water (DHW),
+the installation device has a reading per reported scope, with a
+`consumption_date` attribute. These sensors show the latest available day,
+including a partial current day if Atlantic supplies it.
+
+With Recorder enabled, separate Cozytouch external statistics are also
+created from completed days. In Energy settings, select the
+`Cozytouch - <scope> - Heating electricity` or `DHW electricity` sources
+as individual devices. The `DHW water` source is in litres and can be
+used for water monitoring where the dashboard supports it. Choose non-overlapping
+scopes: do not add an installation total and its component zones, or an
+existing aggregate sensor and the new sources together. Hot water is also
+part of the incoming household water total, not additional water.
+
+The history follows the dates returned by Atlantic, not the arrival time.
+It starts with the days available from the daily endpoint; missing days are
+not assumed to be zero. No hourly profile is available, so daily consumption
+is assigned to the final hourly bucket of its date. The current day is
+imported after it closes. A later cloud revision replaces that day's
+reading and recalculates subsequent cumulative sums. No existing entities
+or their statistics are migrated or removed. Back up both Recorder's
+database and Home Assistant's storage together; the integration retains
+the original dated readings there as a ledger. New display sensors for
+previously unseen series require an integration reload.
 
 ### ⬆️ Updating from 1.4
 

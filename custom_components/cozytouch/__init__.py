@@ -25,6 +25,7 @@ from .hub import (
 from .migrate_1_4 import async_migrate_from_1_4
 from .repairs import async_clear_legacy_entry, async_raise_legacy_entry
 from .services import async_register_services
+from .statistics import ConsumptionHistory
 
 PLATFORMS: list[Platform] = [
     Platform.BINARY_SENSOR,
@@ -247,6 +248,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: CozytouchConfigEntry) ->
 
     coordinator = AccountCoordinator(hass, account, entry, hubs)
     entry.runtime_data = CozytouchRuntimeData(account, hubs, coordinator)
+    if "recorder" in hass.config.components:
+        coordinator.consumption_history = ConsumptionHistory(hass, entry.entry_id)
 
     # async_refresh, not async_config_entry_first_refresh : connect() has
     # already read the capabilities, so a failing poll must not fail a setup

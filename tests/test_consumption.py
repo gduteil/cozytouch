@@ -145,6 +145,7 @@ def sensors(consumptions, setup=None):
     return {
         entity.entity_description.key: entity
         for entity in set_up(sensor_platform, entry_with(consumptions, setup))
+        if isinstance(entity, sensor_platform.CozytouchConsumptionSensor)
     }
 
 

@@ -33,6 +33,7 @@ from .const import DOMAIN
 from .infos import CapabilityCategory, CapabilityInfos, CapabilityType
 from .model import get_device_model_infos, get_model_infos
 from .repairs import async_check_faults
+from .statistics import ConsumptionHistory
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -147,6 +148,7 @@ class AccountCoordinator(DataUpdateCoordinator):
         self._account = account
         self._hubs = hubs
         self._entry = config_entry
+        self.consumption_history: ConsumptionHistory | None = None
         self._settle_unsubs: list[Callable[[], None]] = []
         config_entry.async_on_unload(self.async_cancel_settle)
 
@@ -216,6 +218,10 @@ class AccountCoordinator(DataUpdateCoordinator):
         # at the whole account, and only once it has one to look at.
         if getattr(self._entry, "runtime_data", None) is not None:
             async_check_faults(self.hass, self._entry)
+        if self.consumption_history is not None:
+            await self.consumption_history.async_update(
+                self._account.setup.get("id"), self._account.consumptions
+            )
 
     def _publish_error(self, err: Exception) -> None:
         """Mark every device unavailable, since the account they share failed."""
